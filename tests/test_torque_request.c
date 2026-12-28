@@ -24,8 +24,23 @@ static void TorqueRequest_ReturnsZero_WhenFrameIsMissingFor15Ms(void)
     CHECK(lose_frames(&request, CYCLE_MS) == 0);
 }
 
+/* POOR3R5 */
+static void TorqueRequest_StaysZero_UntilPedalIsReleased(void)
+{
+    const torque_frame_t released = {true, 0};
+    torque_request_t request;
+    torque_request_init(&request);
+
+    (void)torque_request_step(&request, &FULL_THROTTLE);
+    CHECK(lose_frames(&request, 40U) == 0);
+    CHECK(torque_request_step(&request, &FULL_THROTTLE) == 0);
+    CHECK(torque_request_step(&request, &released) == 0);
+    CHECK(torque_request_step(&request, &FULL_THROTTLE) == 210);
+}
+
 int main(void)
 {
     RUN(TorqueRequest_ReturnsZero_WhenFrameIsMissingFor15Ms);
+    RUN(TorqueRequest_StaysZero_UntilPedalIsReleased);
     return EXIT_SUCCESS;
 }

@@ -8,6 +8,7 @@
 typedef struct {
     int16_t torque_nm;
     uint32_t missing_ms;
+    bool locked; /* no torque until the driver releases the pedal */
 } torque_request_t;
 
 typedef struct {
