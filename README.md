@@ -29,6 +29,13 @@ ctest --test-dir build --output-on-failure
 
 It needs CMake 3.20 and a C11 compiler, nothing else.
 
+## Known gaps
+
+These are open on purpose, so that there is work left in the sample:
+
+- `LW639ZY`: the regeneration limit works in the vehicle control unit but not in the inverter.
+- `34UEMDW`: the torque comparison exists but the inverter does not use it yet.
+
 ## Licence
 
 MIT, see `LICENSE`.
