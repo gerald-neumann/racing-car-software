@@ -3,12 +3,12 @@
 #include "common/cycle.h"
 
 /* PE4IJY0: brake pressed and start button held for 0.5 s. */
-#define BRAKE_PRESSED_ABOVE_BAR 15U
+#define BRAKE_PRESSED_ABOVE_DECIBAR 150U
 #define START_HOLD_MS 500U
 
 static bool brake_is_pressed(uint16_t pressure_decibar)
 {
-    return pressure_decibar > BRAKE_PRESSED_ABOVE_BAR;
+    return pressure_decibar > BRAKE_PRESSED_ABOVE_DECIBAR;
 }
 
 void drive_state_init(drive_state_machine_t *machine)

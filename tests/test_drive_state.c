@@ -13,6 +13,13 @@ static drive_state_machine_t hold_start_for_one_second(uint16_t brake_pressure_d
     return machine;
 }
 
+/* XI3Y3CI */
+static void DriveState_StaysReady_WhenBrakePressureIsBelow15Bar(void)
+{
+    CHECK(hold_start_for_one_second(140U).state == DRIVE_STATE_READY);
+    CHECK(hold_start_for_one_second(151U).state == DRIVE_STATE_DRIVE);
+}
+
 /* HY58SH1 */
 static void DriveState_OpensContactors_OnClassOneFault(void)
 {
@@ -28,6 +35,7 @@ static void DriveState_OpensContactors_OnClassOneFault(void)
 
 int main(void)
 {
+    RUN(DriveState_StaysReady_WhenBrakePressureIsBelow15Bar);
     RUN(DriveState_OpensContactors_OnClassOneFault);
     return EXIT_SUCCESS;
 }
