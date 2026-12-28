@@ -4,7 +4,7 @@
 
 #include "common/cycle.h"
 
-#define TORQUE_OFF_AFTER_MS 30U
+#define TORQUE_OFF_AFTER_MS 15U
 
 void torque_request_init(torque_request_t *request)
 {
