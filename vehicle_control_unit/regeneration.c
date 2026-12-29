@@ -19,3 +19,18 @@ int16_t regeneration_step(int16_t current_nm, int16_t wished_nm)
     }
     return wished_nm;
 }
+
+/* KOPSU3N: full above 30 km/h, none below 15 km/h, linear in between. */
+#define FADE_OUT_START_KMH 30
+#define FADE_OUT_END_KMH 15
+
+int16_t regeneration_fade_out(int16_t wished_nm, int16_t speed_kmh)
+{
+    if (speed_kmh >= FADE_OUT_START_KMH) {
+        return wished_nm;
+    }
+    if (speed_kmh <= FADE_OUT_END_KMH) {
+        return 0;
+    }
+    return (int16_t)((int)wished_nm * (speed_kmh - FADE_OUT_END_KMH) / (FADE_OUT_START_KMH - FADE_OUT_END_KMH));
+}

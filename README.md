@@ -29,6 +29,12 @@ ctest --test-dir build --output-on-failure
 
 It needs CMake 3.20 and a C11 compiler, nothing else.
 
+## Branches
+
+`main` is the software of the test car. `road-test` is the software of the
+first road tests, with softer regeneration. It belongs to the branch
+**Road test** in ReSpecT.
+
 ## Known gaps
 
 These are open on purpose, so that there is work left in the sample:

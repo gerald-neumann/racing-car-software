@@ -12,8 +12,20 @@ static void Regeneration_LimitsChange_To60NmIn100Ms(void)
     CHECK(torque_nm == 60);
 }
 
+/* 0GRQKLK */
+static void Regeneration_FadesOut_Between30And15KmH(void)
+{
+    CHECK(regeneration_fade_out(150, 80) == 150);
+    CHECK(regeneration_fade_out(150, 30) == 150);
+    CHECK(regeneration_fade_out(150, 25) == 100);
+    CHECK(regeneration_fade_out(150, 20) == 50);
+    CHECK(regeneration_fade_out(150, 15) == 0);
+    CHECK(regeneration_fade_out(150, 0) == 0);
+}
+
 int main(void)
 {
     RUN(Regeneration_LimitsChange_To60NmIn100Ms);
+    RUN(Regeneration_FadesOut_Between30And15KmH);
     return EXIT_SUCCESS;
 }
