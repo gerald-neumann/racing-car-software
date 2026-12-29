@@ -2,8 +2,8 @@
 
 #include "common/cycle.h"
 
-/* At most 100 Nm within 100 ms. */
-#define MAX_CHANGE_NM 100
+/* YORIDPQ: at most 60 Nm within 100 ms on the road. */
+#define MAX_CHANGE_NM 60
 #define MAX_CHANGE_WITHIN_MS 100
 #define MAX_CHANGE_PER_CYCLE_NM (MAX_CHANGE_NM * (int)CYCLE_MS / MAX_CHANGE_WITHIN_MS)
 
